@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Servicios & Tarifas | BarrioCar Detail</title>
+  <title>Servicios y Tarifas | BarrioCar Detail</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -29,133 +29,134 @@
         <a href="testimonios.html">Opiniones</a>
         <a href="nosotros.html">Nosotros</a>
         <a href="reservar.html">Reservar</a>
+        <a href="faq.html">preguntas Frecuentes</a>
       </nav>
 
       <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menú">☰</button>
     </div>
   </header>
 
-  <main style="padding-top: 84px;">
+  <main>
+    <section class="page-header">
+      <div class="container reveal">
+        <span class="eyebrow">Tarifario Vigente · Noviembre 2026</span>
+        <h1 class="page-title silver-text">Programas & Tarifas</h1>
+        <p class="lead">
+          Precios en pesos argentinos. En todos los paquetes incluimos neumáticos satinados, acondicionador mate de plásticos y antiempañante en vidrios compatibles (en Premium, Interior y ópticas también acondicionamos tapizados de cuero aptos).
+        </p>
+
+        <div class="size-toggle-wrap">
+          <button type="button" class="size-btn active" data-size-btn="cat1">Hatchback / Sedán · 2 Filas</button>
+          <button type="button" class="size-btn" data-size-btn="cat2">SUV Compacta / Mediana</button>
+          <button type="button" class="size-btn" data-size-btn="cat3">Pickup / SUV Grande · 3 Filas</button>
+        </div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="container">
-        <div class="reveal" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; margin-bottom: 48px;">
-          <div>
-            <span class="eyebrow">Programas Principales</span>
-            <h1 class="page-title silver-text">Servicios & Tarifas</h1>
-            <p class="lead">
-              Seleccioná el porte de tu vehículo para ver los valores actualizados. Podés sumar servicio a domicilio o tratamientos extra desde la sección <a href="adicionales.html" style="color: #60a5fa; text-decoration: underline;">Adicionales</a>.
+        <div class="grid-3">
+          <!-- 01 LAVADO ESENCIAL -->
+          <div class="glass-card reveal">
+            <span class="eyebrow">01 · Mantenimiento</span>
+            <h2 style="font-size: 24px;">Lavado Esencial</h2>
+            <p style="font-size: 13px; color: var(--text-muted); margin-top: 6px;">
+              Para mantener un auto que ya está cuidado.
             </p>
+            <div class="price-display" data-price-service="esencial">$30.000</div>
+            <div style="font-size: 12px; color: #9ca3af; margin-bottom: 14px;" data-size-caption="esencial">Hatchback o sedán</div>
+
+            <ul class="check-list">
+              <li>Lavado a mano de carrocería y cara visible de llantas</li>
+              <li>Limpieza de vidrios y espejos con antiempañante</li>
+              <li>Aspirado de interior y repaso de plásticos con microfibra</li>
+              <li>Terminación mate de plásticos y neumáticos satinados</li>
+            </ul>
+            <a href="reservar.html?service=esencial&size=cat1" data-reserve-link="esencial" class="btn-pill-outline" style="width: 100%; margin-top: 24px;">
+              Agendar Esencial
+            </a>
           </div>
 
-          <div class="pill-switch" role="group" aria-label="Tamaño de vehículo">
-            <button type="button" data-size-btn="chico" class="active">Hatchback / Sedán</button>
-            <button type="button" data-size-btn="grande">SUV / Pickup / 4x4</button>
+          <!-- 02 LAVADO PREMIUM -->
+          <div class="glass-card featured reveal">
+            <span class="eyebrow">02 · Más Elegido</span>
+            <h2 style="font-size: 24px;">Lavado Premium</h2>
+            <p style="font-size: 13px; color: #d1d5db; margin-top: 6px;">
+              Limpieza profunda integral interior y exterior.
+            </p>
+            <div class="price-display" data-price-service="premium">$55.000</div>
+            <div style="font-size: 12px; color: #d1d5db; margin-bottom: 14px;" data-size-caption="premium">Hatchback o sedán</div>
+
+            <ul class="check-list">
+              <li>Tornador por toda la alfombra fija y cepillado de plásticos</li>
+              <li>Lavado de llantas en detalle con varios cepillos</li>
+              <li>Limpieza de marcos de puertas, alfombras y aspirado de baúl</li>
+              <li>Acondicionador de tapizados de cuero aptos y neumáticos</li>
+            </ul>
+            <a href="reservar.html?service=premium&size=cat1" data-reserve-link="premium" class="btn-pill-blue" style="width: 100%; margin-top: 24px;">
+              Agendar Premium
+            </a>
+          </div>
+
+          <!-- 03 DETAILING INTERIOR -->
+          <div class="glass-card reveal">
+            <span class="eyebrow">03 · Restauración</span>
+            <h2 style="font-size: 24px;">Detailing Interior</h2>
+            <p style="font-size: 13px; color: var(--text-muted); margin-top: 6px;">
+              Precio final sujeto a estado del interior (cabina simple por foto).
+            </p>
+            <div class="price-display" data-price-service="interior">Desde $140.000</div>
+            <div style="font-size: 12px; color: #9ca3af; margin-bottom: 14px;" data-size-caption="interior">Auto de dos filas</div>
+
+            <ul class="check-list">
+              <li>Lavado exterior a mano y secado completo incluido</li>
+              <li>Lavado en húmedo de asientos de tela, alfombras y bajo butacas</li>
+              <li>Limpieza sin desmontaje de butacas + productos aptos cuero</li>
+              <li>Limpieza profunda de paneles, consola, vidrios y baúl</li>
+            </ul>
+            <a href="reservar.html?service=interior&size=cat1" data-reserve-link="interior" class="btn-pill-outline" style="width: 100%; margin-top: 24px;">
+              Agendar Interior
+            </a>
           </div>
         </div>
 
-        <div class="grid-3">
-          <!-- 01 · LAVADO ESENCIAL -->
-          <div class="glass-card reveal" style="display: flex; flex-direction: column; justify-content: space-between;">
-            <div>
-              <span class="eyebrow">01 · Mantenimiento Rápido</span>
-              <h2 style="font-size: 26px; margin-bottom: 8px;">Lavado Esencial</h2>
-              <span style="display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); font-size: 12px; color: #d1d5db;">
-                Mínimo 30 minutos
-              </span>
+        <!-- TABLA COMPLETA DE TARIFAS Y RECARGOS -->
+        <div class="glass-card reveal" style="margin-top: 32px;">
+          <span class="eyebrow">Tabla Oficial por Categoría</span>
+          <h3 style="font-size: 22px; margin-bottom: 18px;">Comparativa Rápida de Tarifas</h3>
 
-              <div style="margin: 22px 0; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle);">
-                <span data-price-service="esencial" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 38px; font-weight: 800; color: #ffffff;">$25.000</span>
-              </div>
-
-              <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: #d1d5db;">
-                <li>✓ Lavado exterior seguro pH neutro</li>
-                <li>✓ Limpieza de llantas</li>
-                <li>✓ Limpieza de vidrios interior y exterior</li>
-                <li>✓ Aspirado interior completo</li>
-                <li>✓ Limpieza de tablero</li>
-                <li>✓ Secado con microfibra y acabado</li>
-              </ul>
-            </div>
-
-            <div style="margin-top: 30px; display: flex; flex-direction: column; gap: 10px;">
-              <a data-reserve-link="esencial" href="reservar.html?service=esencial&size=chico" class="btn-pill-outline" style="width: 100%;">
-                Reservar Esencial →
-              </a>
-              <a href="https://wa.me/5491138043042?text=Hola%20BarrioCar%20Detail!%20Quiero%20consultar%20por%20el%20Lavado%20Esencial." target="_blank" style="text-align: center; font-size: 12px; color: var(--text-muted); padding: 6px;">
-                Consultar por WhatsApp ↗
-              </a>
-            </div>
+          <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 14px; text-align: left;">
+              <thead>
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.14); color: #ffffff;">
+                  <th style="padding: 12px;">Tipo de vehículo</th>
+                  <th style="padding: 12px;">Lavado Esencial</th>
+                  <th style="padding: 12px;">Lavado Premium</th>
+                </tr>
+              </thead>
+              <tbody style="color: var(--text-muted);">
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                  <td style="padding: 12px; color: #fff;">Hatchback o sedán</td>
+                  <td style="padding: 12px;">$30.000</td>
+                  <td style="padding: 12px;">$55.000</td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                  <td style="padding: 12px; color: #fff;">SUV compacta o mediana</td>
+                  <td style="padding: 12px;">$38.000</td>
+                  <td style="padding: 12px;">$68.000</td>
+                </tr>
+                <tr>
+                  <td style="padding: 12px; color: #fff;">Pickup o SUV grande</td>
+                  <td style="padding: 12px;">$45.000</td>
+                  <td style="padding: 12px;">$78.000</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
-          <!-- 02 · LAVADO PREMIUM -->
-          <div class="glass-card featured reveal" style="display: flex; flex-direction: column; justify-content: space-between; position: relative;">
-            <span style="position: absolute; top: 18px; right: 20px; background: var(--accent-blue); color: #ffffff; font-size: 10px; font-weight: 800; padding: 5px 12px; border-radius: 999px; letter-spacing: 0.14em; text-transform: uppercase;">
-              ★ Más Elegido
-            </span>
-
-            <div>
-              <span class="eyebrow">02 · Mejor Relación Precio-Resultado</span>
-              <h2 style="font-size: 26px; margin-bottom: 8px;">Lavado Premium</h2>
-              <span style="display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.12); font-size: 12px; color: #ffffff;">
-                Mínimo 2 horas
-              </span>
-
-              <div style="margin: 22px 0; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle);">
-                <span data-price-service="premium" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 38px; font-weight: 800; color: #ffffff;">$55.000</span>
-              </div>
-
-              <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: #f4f6f9;">
-                <li>✓ Lavado exterior detallado anti-rayas</li>
-                <li>✓ Limpieza profunda de llantas y pasarruedas</li>
-                <li>✓ Limpieza y acondicionamiento de plásticos</li>
-                <li>✓ Aspirado completo y limpieza de alfombras</li>
-                <li>✓ Limpieza profunda de vidrios</li>
-                <li>✓ Tratamiento y brillo satinado de neumáticos</li>
-                <li>✓ Acabado premium de carrocería</li>
-              </ul>
-            </div>
-
-            <div style="margin-top: 30px; display: flex; flex-direction: column; gap: 10px;">
-              <a data-reserve-link="premium" href="reservar.html?service=premium&size=chico" class="btn-pill-blue" style="width: 100%;">
-                Reservar Premium →
-              </a>
-              <a href="https://wa.me/5491138043042?text=Hola%20BarrioCar%20Detail!%20Quiero%20consultar%20por%20el%20Lavado%20Premium." target="_blank" style="text-align: center; font-size: 12px; color: #d1d5db; padding: 6px;">
-                Consultar por WhatsApp ↗
-              </a>
-            </div>
-          </div>
-
-          <!-- 03 · DETAILING INTERIOR -->
-          <div class="glass-card reveal" style="display: flex; flex-direction: column; justify-content: space-between;">
-            <div>
-              <span class="eyebrow">03 · Limpieza Profunda & Desinfección</span>
-              <h2 style="font-size: 26px; margin-bottom: 8px;">Detailing Interior</h2>
-              <span style="display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); font-size: 12px; color: #d1d5db;">
-                Mínimo 4 horas
-              </span>
-
-              <div style="margin: 22px 0; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle);">
-                <span data-price-service="interior" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 38px; font-weight: 800; color: #ffffff;">$120.000</span>
-              </div>
-
-              <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: #d1d5db;">
-                <li>✓ Limpieza profunda de tapizados (tela o cuero)</li>
-                <li>✓ Limpieza profunda de alfombras y baúl</li>
-                <li>✓ Limpieza detallada de plásticos y paneles</li>
-                <li>✓ Eliminación de manchas y suciedad difícil</li>
-                <li>✓ Desinfección integral de habitáculo</li>
-                <li>✓ Terminación mate original sin grasitud</li>
-              </ul>
-            </div>
-
-            <div style="margin-top: 30px; display: flex; flex-direction: column; gap: 10px;">
-              <a data-reserve-link="interior" href="reservar.html?service=interior&size=chico" class="btn-pill-outline" style="width: 100%;">
-                Reservar Detailing →
-              </a>
-              <a href="https://wa.me/5491138043042?text=Hola%20BarrioCar%20Detail!%20Quiero%20consultar%20por%20el%20Detailing%20Interior." target="_blank" style="text-align: center; font-size: 12px; color: var(--text-muted); padding: 6px;">
-                Consultar por WhatsApp ↗
-              </a>
-            </div>
+          <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; color: #d1d5db; display: flex; flex-direction: column; gap: 6px;">
+            <span>• <strong>Detailing Interior:</strong> Auto de dos filas <strong>desde $140.000</strong> · SUV o pickup de dos filas <strong>desde $155.000</strong> · Vehículo de tres filas <strong>desde $175.000</strong>.</span>
+            <span>• <strong>Recargos operativos:</strong> Aspirado de baúl vacío con Lavado Esencial: <strong>+$8.000</strong>. Pelo de mascotas adherido, arena incrustada o exceso de barro: <strong>+$15.000</strong> por cada 30 min de trabajo extra acordado.</span>
           </div>
         </div>
       </div>
@@ -164,27 +165,9 @@
 
   <footer class="footer">
     <div class="container">
-      <div class="grid-3">
-        <div>
-          <span class="heading-font" style="font-weight: 800; letter-spacing: 0.14em; font-size: 18px;">BARRIOCAR DETAIL</span>
-          <p style="font-size: 14px; color: var(--text-muted); margin-top: 12px;">
-            Estudio privado de estética automotriz en La Lucila, Vicente López. Tratamientos en estudio y a domicilio.
-          </p>
-        </div>
-        <div style="font-size: 14px; color: var(--text-muted); display: flex; flex-direction: column; gap: 8px;">
-          <strong style="color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em;">Contacto</strong>
-          <span>Vicente López (La Lucila) · Zona Norte</span>
-          <span>WhatsApp: 11 3804-3042</span>
-          <span>Instagram: @barriocardetail</span>
-        </div>
-        <div>
-          <strong style="color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; display: block; margin-bottom: 12px;">Turnos</strong>
-          <a href="reservar.html" class="btn-pill-blue">Agendar Turno Online</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 BarrioCar Detail. Todos los derechos reservados.</span>
-        <span>Lavado & Detailing Profesional · Zona Norte</span>
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>© 2026 BarrioCar Detail · La Lucila, Vicente López</span>
+        <span>WhatsApp: 11 3804-3042 · @barriocardetail</span>
       </div>
     </div>
   </footer>

@@ -7,58 +7,143 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand-logo" aria-label="BarrioCar Detail">
+  <!-- PANTALLA DE APERTURA CINEMATOGRÁFICA -->
+  <div class="intro-splash" id="introSplash">
+    <div class="intro-car-track">
+      <svg class="intro-car-svg" viewBox="0 0 240 70" fill="none">
+        <path d="M22 46 L38 26 C46 17, 62 13, 86 13 L144 13 C166 13, 182 19, 196 30 L218 35 C226 37, 230 42, 230 48 L226 52 L198 52 C196 42, 188 36, 178 36 C168 36, 160 42, 158 52 L82 52 C80 42, 72 36, 62 36 C52 36, 44 42, 42 52 L16 52 C12 52, 12 47, 22 46 Z" fill="url(#carGrad)" />
+        <circle cx="62" cy="52" r="11" fill="#0b1220" stroke="#38bdf8" stroke-width="3" />
+        <circle cx="178" cy="52" r="11" fill="#0b1220" stroke="#38bdf8" stroke-width="3" />
+        <path d="M64 26 L84 17 L138 17 L156 26 Z" fill="#091326" opacity="0.85" />
+        <defs>
+          <linearGradient id="carGrad" x1="15" y1="13" x2="230" y2="52" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38bdf8" />
+            <stop offset="50%" stop-color="#ffffff" />
+            <stop offset="100%" stop-color="#1d6bf3" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="intro-shine-bar"></div>
+    </div>
+    <div class="intro-title">BARRIOCAR</div>
+    <div class="intro-sub">Detail Studio · La Lucila</div>
+  </div>
+
+  <!-- MENÚ LATERAL DESPLEGABLE IZQUIERDO -->
+  <div class="side-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="side-drawer" id="sideDrawer" aria-label="Menú principal">
+    <div>
+      <div class="side-drawer-header">
         <div class="logo-row">
-          <svg viewBox="0 0 260 46" fill="none">
+          <svg viewBox="0 0 260 46" fill="none" style="width: 48px;">
             <path d="M14 35 C42 33, 66 24, 92 14 C118 4, 154 4, 184 14 C208 22, 228 28, 248 33 C224 31, 202 25, 178 17 C150 8, 120 8, 94 18 C68 28, 42 34, 14 35 Z" fill="#ffffff" />
           </svg>
           <div>
-            <div class="logo-main">BARRIOCAR</div>
-            <div class="logo-sub">Detail Studio</div>
+            <div class="logo-main" style="font-size: 16px !important;">BARRIOCAR</div>
+            <div class="logo-sub" style="font-size: 9px !important;">Detail Studio</div>
           </div>
         </div>
-      </a>
+        <button type="button" class="side-drawer-close" id="closeDrawerBtn" aria-label="Cerrar menú">✕</button>
+      </div>
 
-      <nav class="nav-links" id="navLinks">
-        <a href="index.html" class="active">Inicio</a>
-        <a href="servicios.html">Servicios</a>
-        <a href="adicionales.html">Adicionales</a>
-        <a href="trabajos.html">Trabajos</a>
-        <a href="testimonios.html">Opiniones</a>
-        <a href="nosotros.html">Nosotros</a>
-        <a href="reservar.html">Reservar</a>
+      <nav class="side-drawer-links">
+        <a href="index.html" class="active"><span>Inicio</span><span>→</span></a>
+        <a href="servicios.html"><span>Servicios y Tarifas</span><span>→</span></a>
+        <a href="adicionales.html"><span>Adicionales & Correcciones</span><span>→</span></a>
+        <a href="trabajos.html"><span>Trabajos Realizados</span><span>→</span></a>
+        <a href="faq.html"><span>Preguntas Frecuentes</span><span>→</span></a>
+        <a href="testimonios.html"><span>Opiniones de Clientes</span><span>→</span></a>
+        <a href="nosotros.html"><span>Nosotros · Estudio</span><span>→</span></a>
+        <a href="reservar.html"><span>Reservar Turno</span><span>→</span></a>
       </nav>
+    </div>
 
-      <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menú">☰</button>
+    <div style="padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1);">
+      <a href="https://wa.me/5491138043042" target="_blank" class="btn-pill-blue" style="width: 100%; text-align: center; display: block;">
+        WhatsApp · 11 3804-3042
+      </a>
+    </div>
+  </aside>
+
+  <!-- BARRA SUPERIOR DESPEJADA CON 3 RAYITAS A LA IZQUIERDA -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left-group">
+        <button type="button" class="menu-drawer-btn" id="openDrawerBtn" aria-label="Abrir menú">☰</button>
+
+        <a href="index.html" class="brand-logo" aria-label="BarrioCar Detail">
+          <div class="logo-row">
+            <svg viewBox="0 0 260 46" fill="none">
+              <path d="M14 35 C42 33, 66 24, 92 14 C118 4, 154 4, 184 14 C208 22, 228 28, 248 33 C224 31, 202 25, 178 17 C150 8, 120 8, 94 18 C68 28, 42 34, 14 35 Z" fill="#ffffff" />
+            </svg>
+            <div>
+              <div class="logo-main">BARRIOCAR</div>
+              <div class="logo-sub">Detail Studio</div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <a href="reservar.html" class="btn-pill-blue" style="padding: 10px 20px; font-size: 13px;">
+        Reservar Turno
+      </a>
     </div>
   </header>
 
   <main>
-    <!-- HERO / PORTADA PRINCIPAL -->
+    <!-- HERO / PORTADA CON ESCENA DE LAVADO Y AUTITO EN VIVO -->
     <section class="hero">
+      <div class="wash-bubbles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="hero-car-stage" aria-hidden="true">
+        <svg class="hero-cruising-car" viewBox="0 0 240 70" fill="none">
+          <path d="M22 46 L38 26 C46 17, 62 13, 86 13 L144 13 C166 13, 182 19, 196 30 L218 35 C226 37, 230 42, 230 48 L226 52 L198 52 C196 42, 188 36, 178 36 C168 36, 160 42, 158 52 L82 52 C80 42, 72 36, 62 36 C52 36, 44 42, 42 52 L16 52 C12 52, 12 47, 22 46 Z" fill="rgba(255,255,255,0.22)" stroke="#38bdf8" stroke-width="1.5" />
+          <circle cx="62" cy="52" r="10" fill="#060a12" stroke="#38bdf8" stroke-width="2.5" />
+          <circle cx="178" cy="52" r="10" fill="#060a12" stroke="#38bdf8" stroke-width="2.5" />
+          <path d="M4 44 Q14 40 20 46" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" />
+          <path d="M0 36 Q12 32 18 38" stroke="#bae6fd" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </div>
+
       <div class="container hero-grid">
         <div class="reveal">
-          <div style="color: #1d6bf3; font-size: 16px; letter-spacing: 3px; margin-bottom: 6px;">★★★★★</div>
-          <a href="testimonios.html" style="display: inline-block; font-size: 13px; color: #d1d5db; margin-bottom: 18px; text-decoration: underline;">
+          <div class="hero-brand-badge">
+            <span class="live-dot"></span>
+            <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #e0f2fe;">
+              Agenda Online Activa · La Lucila & Zona Norte
+            </span>
+          </div>
+
+          <div style="color: #fbbf24; font-size: 16px; letter-spacing: 3px; margin-bottom: 6px;">★★★★★</div>
+          <a href="testimonios.html" style="display: inline-block; font-size: 13px; color: #bae6fd; margin-bottom: 16px; text-decoration: underline;">
             Ver Recomendaciones de Clientes en Google →
           </a>
 
           <h1 class="hero-title silver-text">Detailing Automotriz<br />& Lavado Ejecutivo</h1>
           <p class="hero-lead">
-            Guiados por la excelencia y el cuidado real de cada vehículo. Lavado técnico, restauración de ópticas y detailing interior en nuestro estudio en La Lucila o a domicilio en Zona Norte.
+            Cuidado real, espuma activa pH neutro y terminación de estudio para tu vehículo. Lavado técnico, detailing interior, restauración de ópticas y remoción de sarro en La Lucila o a domicilio.
           </p>
 
           <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px;">
-            <a href="servicios.html" class="btn-pill-blue">Explorar Servicios</a>
-            <a href="trabajos.html" class="btn-pill-outline">Ver Trabajos</a>
+            <a href="servicios.html" class="btn-pill-blue">Ver Precios Noviembre 2026</a>
+            <a href="faq.html" class="btn-pill-outline">Preguntas Frecuentes</a>
           </div>
         </div>
 
         <!-- TARJETA RÁPIDA DE TURNO -->
         <div class="hero-card reveal">
-          <h3>Agendar Turno</h3>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+            <h3 style="margin: 0;">Agendar Turno</h3>
+            <span style="font-size: 11px; font-weight: 700; color: #16a34a; background: #dcfce7; padding: 3px 9px; border-radius: 999px;">
+              ● En vivo
+            </span>
+          </div>
+          <p style="font-size: 12px; color: #64748b; margin-bottom: 14px;">
+            Te confirmamos al instante por WhatsApp y nos llega aviso directo.
+          </p>
+
           <form id="quickHeroForm">
             <div class="form-group">
               <label for="qName">Nombre *</label>
@@ -69,10 +154,10 @@
               <div class="form-group">
                 <label for="qService">Servicio *</label>
                 <select id="qService" class="form-control">
-                  <option value="01 · Lavado Esencial">Lavado Esencial</option>
-                  <option value="02 · Lavado Premium" selected>Lavado Premium</option>
-                  <option value="03 · Detailing Interior">Detailing Interior</option>
-                  <option value="Pulido & Restauración de Ópticas">Pulido de Ópticas</option>
+                  <option value="01 · Lavado Esencial (desde $30.000)">Lavado Esencial</option>
+                  <option value="02 · Lavado Premium (desde $55.000)" selected>Lavado Premium</option>
+                  <option value="03 · Detailing Interior (desde $140.000)">Detailing Interior</option>
+                  <option value="Pulido de Ópticas (desde $35.000)">Pulido de Ópticas</option>
                 </select>
               </div>
 
@@ -115,30 +200,30 @@
 
         <div class="grid-3">
           <div class="glass-card reveal">
-            <span class="eyebrow">01 · Mín. 30 min</span>
+            <span class="eyebrow">01 · Desde $30.000</span>
             <h3 style="font-size: 22px; margin-bottom: 10px;">Lavado Esencial</h3>
             <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 18px;">
-              Lavado exterior con shampoo pH neutro, limpieza de llantas, aspirado interior y acondicionamiento básico.
+              Lavado a mano de carrocería y cara visible de llantas, vidrios con antiempañante, aspirado interior y plásticos mate.
             </p>
-            <a href="servicios.html" style="font-size: 13px; font-weight: 700; color: #ffffff;">Ver tarifas →</a>
+            <a href="servicios.html" style="font-size: 13px; font-weight: 700; color: #38bdf8;">Ver tarifas por vehículo →</a>
           </div>
 
           <div class="glass-card featured reveal">
-            <span class="eyebrow">02 · Más Elegido · Mín. 2 hs</span>
+            <span class="eyebrow">02 · Más Elegido · Desde $55.000</span>
             <h3 style="font-size: 22px; margin-bottom: 10px;">Lavado Premium</h3>
             <p style="font-size: 14px; color: #d1d5db; margin-bottom: 18px;">
-              Prelavado con espuma activa, detallado profundo de llantas y pasarruedas, interior completo y protección de carrocería.
+              Tornador en alfombra fija, cepillado profundo de plásticos, llantas con varios cepillos, marcos, baúl y cuero acondicionado.
             </p>
-            <a href="servicios.html" style="font-size: 13px; font-weight: 700; color: #ffffff;">Ver tarifas →</a>
+            <a href="servicios.html" style="font-size: 13px; font-weight: 700; color: #38bdf8;">Ver tarifas por vehículo →</a>
           </div>
 
           <div class="glass-card reveal">
-            <span class="eyebrow">03 · Restauración · Mín. 4 hs</span>
+            <span class="eyebrow">03 · Restauración · Desde $140.000</span>
             <h3 style="font-size: 22px; margin-bottom: 10px;">Detailing Interior</h3>
             <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 18px;">
-              Limpieza profunda de tapizados, alfombras y techo, desinfección completa y nutrición de plásticos y cueros.
+              Lavado exterior incluido + lavado en húmedo de asientos de tela, alfombras, piso bajo butacas, paneles, consola y baúl.
             </p>
-            <a href="servicios.html" style="font-size: 13px; font-weight: 700; color: #ffffff;">Ver tarifas →</a>
+            <a href="servicios.html" style="font-size: 13px; font-weight: 700; color: #38bdf8;">Ver tarifas por vehículo →</a>
           </div>
         </div>
       </div>
