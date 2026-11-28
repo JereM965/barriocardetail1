@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BarrioCar Detail | Lavado & Detailing Profesional</title>
+  <title>BarrioCar Detail | Lavado & Detailing Automotriz en Zona Norte</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -20,7 +20,8 @@
           </div>
         </div>
       </a>
-<nav class="nav-links" id="navLinks">
+
+      <nav class="nav-links" id="navLinks">
         <a href="index.html" class="active">Inicio</a>
         <a href="servicios.html">Servicios</a>
         <a href="adicionales.html">Adicionales</a>
@@ -35,77 +36,68 @@
   </header>
 
   <main>
-    <!-- HERO EJECUTIVO SPLIT -->
-    <section class="hero-executive">
-      <div class="container hero-split">
-        <!-- Columna Izquierda -->
+    <!-- HERO / PORTADA PRINCIPAL -->
+    <section class="hero">
+      <div class="container hero-grid">
         <div class="reveal">
-          <div class="hero-rating">
-            <div class="hero-stars">★★★★★</div>
-            <a
-              href="https://www.google.com/maps/place/BarrioCar+Detail/@-34.5009487,-58.4859191,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcb1fafc1e7539:0xdbc09337d23541ec!8m2!3d-34.5009531!4d-58.4833442!16s%2Fg%2F11zddy0r_8?entry=ttu"
-              target="_blank"
-              class="hero-rating-link"
-            >
-              Ver Recomendaciones de Clientes en Google →
-            </a>
-          </div>
+          <div style="color: #1d6bf3; font-size: 16px; letter-spacing: 3px; margin-bottom: 6px;">★★★★★</div>
+          <a href="testimonios.html" style="display: inline-block; font-size: 13px; color: #d1d5db; margin-bottom: 18px; text-decoration: underline;">
+            Ver Recomendaciones de Clientes en Google →
+          </a>
 
-          <h1 class="hero-title">
-            Detailing Automotriz<br />& Lavado Ejecutivo
-          </h1>
-
-          <p class="hero-subtitle">
+          <h1 class="hero-title silver-text">Detailing Automotriz<br />& Lavado Ejecutivo</h1>
+          <p class="hero-lead">
             Guiados por la excelencia y el cuidado real de cada vehículo. Lavado técnico, restauración de ópticas y detailing interior en nuestro estudio en La Lucila o a domicilio en Zona Norte.
           </p>
 
-          <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+          <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px;">
             <a href="servicios.html" class="btn-pill-blue">Explorar Servicios</a>
             <a href="trabajos.html" class="btn-pill-outline">Ver Trabajos</a>
           </div>
         </div>
 
-        <!-- Columna Derecha: Tarjeta Blanca Flotante -->
-        <div class="booking-white-card reveal">
-          <h2>Agendar Turno</h2>
+        <!-- TARJETA RÁPIDA DE TURNO -->
+        <div class="hero-card reveal">
+          <h3>Agendar Turno</h3>
           <form id="quickHeroForm">
-            <div class="white-form-group">
+            <div class="form-group">
               <label for="qName">Nombre *</label>
-              <input type="text" id="qName" class="white-input" required placeholder="Tu nombre" />
+              <input type="text" id="qName" class="form-control" required placeholder="Tu nombre" />
             </div>
 
-            <div class="white-row-2">
-              <div class="white-form-group">
+            <div class="grid-2" style="gap: 12px;">
+              <div class="form-group">
                 <label for="qService">Servicio *</label>
-                <select id="qService" class="white-input">
-                  <option value="Lavado Esencial ($25.000+)">Lavado Esencial</option>
-                  <option value="Lavado Premium + Ópticas ($55.000+)" selected>Lavado Premium + Ópticas</option>
-                  <option value="Detailing Interior + Ópticas ($120.000+)">Detailing Interior</option>
+                <select id="qService" class="form-control">
+                  <option value="01 · Lavado Esencial">Lavado Esencial</option>
+                  <option value="02 · Lavado Premium" selected>Lavado Premium</option>
+                  <option value="03 · Detailing Interior">Detailing Interior</option>
+                  <option value="Pulido & Restauración de Ópticas">Pulido de Ópticas</option>
                 </select>
               </div>
 
-              <div class="white-form-group">
-                <label for="qPhone">WhatsApp *</label>
-                <input type="tel" id="qPhone" class="white-input" required placeholder="11 3804-3042" />
+              <div class="form-group">
+                <label for="qPhone">Teléfono *</label>
+                <input type="tel" id="qPhone" class="form-control" required placeholder="11 3804-3042" />
               </div>
             </div>
 
-            <div class="white-row-2">
-              <div class="white-form-group">
+            <div class="grid-2" style="gap: 12px;">
+              <div class="form-group">
                 <label for="qDate">Fecha *</label>
-                <input type="date" id="qDate" class="white-input" required />
+                <input type="date" id="qDate" class="form-control" required />
               </div>
 
-              <div class="white-form-group">
+              <div class="form-group">
                 <label for="qModality">Modalidad *</label>
-                <select id="qModality" class="white-input">
+                <select id="qModality" class="form-control">
                   <option value="En Estudio (La Lucila)">En Estudio</option>
                   <option value="A Domicilio (Zona Norte)">A Domicilio</option>
                 </select>
               </div>
             </div>
 
-            <button type="submit" class="btn-pill-blue" style="width: 100%; margin-top: 8px;">
+            <button type="submit" class="btn-pill-blue" style="width: 100%; margin-top: 6px;">
               Solicitar Turno por WhatsApp
             </button>
           </form>
@@ -113,45 +105,41 @@
       </div>
     </section>
 
-    <!-- Accesos rápidos a las secciones -->
+    <!-- RESUMEN DE PROGRAMAS -->
     <section class="section">
       <div class="container">
-        <div class="grid-4">
-          <a href="servicios.html" class="glass-card reveal">
-            <span class="eyebrow">01 · Tarifas</span>
-            <h3 style="font-size: 19px; margin-bottom: 10px;">Servicios & Precios</h3>
-            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">
-              Lavado Esencial desde $25.000, Lavado Premium + Ópticas y Detailing Interior, en estudio o a domicilio.
-            </p>
-            <span style="font-size: 12px; font-weight: 700; color: #ffffff;">Ver Tarifas →</span>
-          </a>
+        <div class="reveal" style="margin-bottom: 36px;">
+          <span class="eyebrow">Estudio & Domicilio · Zona Norte</span>
+          <h2 style="font-size: 32px;">Nuestros Programas</h2>
+        </div>
 
-          <a href="trabajos.html" class="glass-card reveal">
-            <span class="eyebrow">02 · Portfolio</span>
-            <h3 style="font-size: 19px; margin-bottom: 10px;">Trabajos Realizados</h3>
-            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">
-              Resultados reales documentados en nuestro estudio en La Lucila y a domicilio.
+        <div class="grid-3">
+          <div class="glass-card reveal">
+            <span class="eyebrow">01 · Mín. 30 min</span>
+            <h3 style="font-size: 22px; margin-bottom: 10px;">Lavado Esencial</h3>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 18px;">
+              Lavado exterior con shampoo pH neutro, limpieza de llantas, aspirado interior y acondicionamiento básico.
             </p>
-            <span style="font-size: 12px; font-weight: 700; color: #ffffff;">Ver Galería →</span>
-          </a>
+            <a href="servicios.html" style="font-size: 13px; font-weight: 700; color: #ffffff;">Ver tarifas →</a>
+          </div>
 
-          <a href="testimonios.html" class="glass-card reveal">
-            <span class="eyebrow">03 · Google Maps</span>
-            <h3 style="font-size: 19px; margin-bottom: 10px;">100% Recomendado</h3>
-            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">
-              Opiniones reales verificadas en la ficha oficial de BarrioCar Detail en Google.
+          <div class="glass-card featured reveal">
+            <span class="eyebrow">02 · Más Elegido · Mín. 2 hs</span>
+            <h3 style="font-size: 22px; margin-bottom: 10px;">Lavado Premium</h3>
+            <p style="font-size: 14px; color: #d1d5db; margin-bottom: 18px;">
+              Prelavado con espuma activa, detallado profundo de llantas y pasarruedas, interior completo y protección de carrocería.
             </p>
-            <span style="font-size: 12px; font-weight: 700; color: #ffffff;">Ver Opiniones →</span>
-          </a>
+            <a href="servicios.html" style="font-size: 13px; font-weight: 700; color: #ffffff;">Ver tarifas →</a>
+          </div>
 
-          <a href="reservar.html" class="glass-card reveal">
-            <span class="eyebrow">04 · Agenda</span>
-            <h3 style="font-size: 19px; margin-bottom: 10px;">Turnero Completo</h3>
-            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">
-              Elegí porte de vehículo, bloque horario libre y calculá el valor estimado.
+          <div class="glass-card reveal">
+            <span class="eyebrow">03 · Restauración · Mín. 4 hs</span>
+            <h3 style="font-size: 22px; margin-bottom: 10px;">Detailing Interior</h3>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 18px;">
+              Limpieza profunda de tapizados, alfombras y techo, desinfección completa y nutrición de plásticos y cueros.
             </p>
-            <span style="font-size: 12px; font-weight: 700; color: #ffffff;">Ir al Turnero →</span>
-          </a>
+            <a href="servicios.html" style="font-size: 13px; font-weight: 700; color: #ffffff;">Ver tarifas →</a>
+          </div>
         </div>
       </div>
     </section>

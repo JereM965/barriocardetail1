@@ -1,29 +1,10 @@
 const WHATSAPP_NUMBER = '5491138043042';
-const GOOGLE_MAPS_URL =
-  'https://www.google.com/maps/place/BarrioCar+Detail/@-34.5009487,-58.4859191,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcb1fafc1e7539:0xdbc09337d23541ec!8m2!3d-34.5009531!4d-58.4833442!16s%2Fg%2F11zddy0r_8?entry=ttu';
+const NOTIFICATION_EMAIL = 'TU_EMAIL_AQUI@gmail.com'; // <-- Poné tu Gmail real acá
 
 const SERVICES_DATA = {
-  esencial: {
-    id: 'esencial',
-    name: '01 · Lavado Esencial',
-    duration: 'Mínimo 30 minutos',
-    priceSmall: 25000,
-    priceLarge: 30000,
-  },
-  premium: {
-    id: 'premium',
-    name: '02 · Lavado Premium + Ópticas',
-    duration: 'Mínimo 2 horas',
-    priceSmall: 55000,
-    priceLarge: 70000,
-  },
-  interior: {
-    id: 'interior',
-    name: '03 · Detailing Interior + Ópticas',
-    duration: 'Mínimo 4 horas',
-    priceSmall: 120000,
-    priceLarge: 160000,
-  },
+  esencial: { name: '01 · Lavado Esencial', priceSmall: 25000, priceLarge: 30000 },
+  premium: { name: '02 · Lavado Premium', priceSmall: 55000, priceLarge: 70000 },
+  interior: { name: '03 · Detailing Interior', priceSmall: 120000, priceLarge: 160000 },
 };
 
 function formatARS(num) {
@@ -34,17 +15,28 @@ function formatARS(num) {
   }).format(num);
 }
 
+function sendEmailNotification(payload) {
+  if (!NOTIFICATION_EMAIL || NOTIFICATION_EMAIL.includes('TU_EMAIL_AQUI')) return;
+  fetch(`https://formsubmit.co/ajax/${NOTIFICATION_EMAIL}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      _subject: `Nuevo Turno BarrioCar Detail - ${payload.cliente}`,
+      _template: 'table',
+      ...payload,
+    }),
+  }).catch(() => {});
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Menú móvil
   const toggleBtn = document.getElementById('mobileToggle');
   const navLinks = document.getElementById('navLinks');
   if (toggleBtn && navLinks) {
-    toggleBtn.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
-    });
+    toggleBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
   }
 
-  // 2. Animaciones al hacer scroll (Reveal)
+  // 2. Animaciones al hacer scroll
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver(
     (entries) => {
@@ -55,11 +47,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.1 }
   );
   reveals.forEach((el) => observer.observe(el));
 
-  // 3. Selector de tamaño en Servicios (servicios.html)
+  // 3. Selector de tamaño en Servicios
   const sizeButtons = document.querySelectorAll('[data-size-btn]');
   if (sizeButtons.length > 0) {
     sizeButtons.forEach((btn) => {
@@ -68,34 +60,28 @@ document.addEventListener('DOMContentLoaded', () => {
         sizeButtons.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
 
-        document.querySelectorAll('[data-price-service]').forEach((priceEl) => {
-          const srvKey = priceEl.getAttribute('data-price-service');
-          const srv = SERVICES_DATA[srvKey];
-          if (srv) {
-            priceEl.textContent = formatARS(size === 'chico' ? srv.priceSmall : srv.priceLarge);
-          }
+        document.querySelectorAll('[data-price-service]').forEach((el) => {
+          const srv = SERVICES_DATA[el.getAttribute('data-price-service')];
+          if (srv) el.textContent = formatARS(size === 'chico' ? srv.priceSmall : srv.priceLarge);
         });
 
-        document.querySelectorAll('[data-reserve-link]').forEach((linkEl) => {
-          const srvKey = linkEl.getAttribute('data-reserve-link');
-          linkEl.setAttribute('href', `reservar.html?service=${srvKey}&size=${size}`);
+        document.querySelectorAll('[data-reserve-link]').forEach((el) => {
+          const key = el.getAttribute('data-reserve-link');
+          el.setAttribute('href', `reservar.html?service=${key}&size=${size}`);
         });
       });
     });
   }
 
-  // 4. Animación circular 100% Recomendado (testimonios.html)
+  // 4. Anillo 100% Recomendado (Opiniones)
   const percentText = document.getElementById('percentCounter');
   const ringCircle = document.getElementById('progressRing');
   if (percentText && ringCircle) {
     const circumference = 339.29;
-    const duration = 1400;
     const start = performance.now();
-
     function step(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-      const current = Math.round(eased * 100);
+      const progress = Math.min((now - start) / 1400, 1);
+      const current = Math.round((1 - Math.pow(1 - progress, 3)) * 100);
       percentText.textContent = `${current}%`;
       ringCircle.style.strokeDashoffset = circumference - (current / 100) * circumference;
       if (progress < 1) requestAnimationFrame(step);
@@ -103,11 +89,52 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(step);
   }
 
-  // 5. Turnero Online (reservar.html)
+  // 5. Formulario rápido de portada (index.html)
+  const quickHeroForm = document.getElementById('quickHeroForm');
+  const qDate = document.getElementById('qDate');
+  if (qDate) {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const iso = tomorrow.toISOString().split('T')[0];
+    qDate.min = new Date().toISOString().split('T')[0];
+    qDate.value = iso;
+  }
+  if (quickHeroForm) {
+    quickHeroForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('qName').value.trim();
+      const service = document.getElementById('qService').value;
+      const phone = document.getElementById('qPhone').value.trim();
+      const date = document.getElementById('qDate').value;
+      const modality = document.getElementById('qModality').value;
+
+      sendEmailNotification({
+        cliente: name,
+        telefono: phone,
+        servicio: service,
+        modalidad: modality,
+        fecha_hora: date,
+        origen: 'Portada Web',
+      });
+
+      const msg =
+        `Hola BarrioCar Detail! Quiero agendar un turno desde la web:\n` +
+        `• *Nombre:* ${name}\n` +
+        `• *Servicio:* ${service}\n` +
+        `• *Modalidad:* ${modality}\n` +
+        `• *Fecha:* ${date}\n` +
+        `• *Teléfono:* ${phone}`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+  }
+
+  // 6. Turnero completo (reservar.html)
   const bookingForm = document.getElementById('bookingForm');
   if (bookingForm) {
     const params = new URLSearchParams(window.location.search);
     const serviceSelect = document.getElementById('serviceSelect');
+    const addonSelect = document.getElementById('addonSelect');
     const sizeSelect = document.getElementById('sizeSelect');
     const modalitySelect = document.getElementById('modalitySelect');
     const addressGroup = document.getElementById('addressGroup');
@@ -116,14 +143,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const slotButtons = document.querySelectorAll('.slot-btn');
     let selectedSlot = '';
 
-    if (params.get('service') && SERVICES_DATA[params.get('service')]) {
-      serviceSelect.value = params.get('service');
-    }
-    if (params.get('size')) {
-      sizeSelect.value = params.get('size');
-    }
+    if (params.get('service') && SERVICES_DATA[params.get('service')]) serviceSelect.value = params.get('service');
+    if (params.get('size')) sizeSelect.value = params.get('size');
 
-    // Fecha mínima mañana
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
     dateInput.min = new Date().toISOString().split('T')[0];
@@ -131,23 +153,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updatePrice() {
       const srv = SERVICES_DATA[serviceSelect.value];
-      const price = sizeSelect.value === 'chico' ? srv.priceSmall : srv.priceLarge;
-      summaryPrice.textContent = formatARS(price);
+      summaryPrice.textContent = formatARS(sizeSelect.value === 'chico' ? srv.priceSmall : srv.priceLarge);
     }
 
     function refreshBookedSlots() {
       const booked = JSON.parse(localStorage.getItem('bcd_booked_slots') || '[]');
       selectedSlot = '';
       slotButtons.forEach((btn) => {
-        const time = btn.getAttribute('data-slot');
-        const key = `${dateInput.value}_${time}`;
+        const key = `${dateInput.value}_${btn.getAttribute('data-slot')}`;
         btn.classList.remove('selected');
         btn.disabled = booked.includes(key);
       });
     }
 
     modalitySelect.addEventListener('change', () => {
-      addressGroup.style.display = modalitySelect.value === 'domicilio' ? 'block' : 'none';
+      const isDom = modalitySelect.value === 'domicilio';
+      addressGroup.style.display = isDom ? 'block' : 'none';
+      document.getElementById('addressInput').required = isDom;
     });
 
     serviceSelect.addEventListener('change', updatePrice);
@@ -168,30 +190,43 @@ document.addEventListener('DOMContentLoaded', () => {
     bookingForm.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!selectedSlot) {
-        alert('Por favor seleccioná un horario disponible antes de confirmar.');
+        alert('Seleccioná un horario disponible antes de confirmar.');
         return;
       }
 
       const srv = SERVICES_DATA[serviceSelect.value];
+      const addon = addonSelect.value;
       const sizeLabel = sizeSelect.value === 'chico' ? 'Hatchback / Sedán' : 'SUV / Pickup / 4x4';
       const price = formatARS(sizeSelect.value === 'chico' ? srv.priceSmall : srv.priceLarge);
       const modalityLabel =
         modalitySelect.value === 'domicilio'
           ? `A Domicilio (${document.getElementById('addressInput').value})`
           : 'En Estudio (La Lucila)';
-      const vehicle = document.getElementById('vehicleInput').value;
-      const clientName = document.getElementById('nameInput').value;
-      const clientPhone = document.getElementById('phoneInput').value;
-      const notes = document.getElementById('notesInput').value;
+      const vehicle = document.getElementById('vehicleInput').value.trim();
+      const clientName = document.getElementById('nameInput').value.trim();
+      const clientPhone = document.getElementById('phoneInput').value.trim();
+      const notes = document.getElementById('notesInput').value.trim();
 
-      // Bloquear horario localmente para evitar doble reserva
       const booked = JSON.parse(localStorage.getItem('bcd_booked_slots') || '[]');
       booked.push(`${dateInput.value}_${selectedSlot}`);
       localStorage.setItem('bcd_booked_slots', JSON.stringify(booked));
 
+      sendEmailNotification({
+        cliente: clientName,
+        telefono: clientPhone,
+        servicio: srv.name,
+        adicional: addon,
+        modalidad: modalityLabel,
+        vehiculo: `${vehicle} (${sizeLabel})`,
+        fecha_hora: `${dateInput.value} a las ${selectedSlot} hs`,
+        total_estimado: price,
+        notas: notes || 'Sin notas',
+      });
+
       const msg =
         `Hola BarrioCar Detail! Quiero confirmar mi turno:\n` +
         `• *Servicio:* ${srv.name}\n` +
+        (addon !== 'Ninguno' ? `• *Adicional:* ${addon}\n` : '') +
         `• *Modalidad:* ${modalityLabel}\n` +
         `• *Vehículo:* ${vehicle} (${sizeLabel})\n` +
         `• *Fecha y Hora:* ${dateInput.value} a las ${selectedSlot} hs\n` +
@@ -201,11 +236,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
       refreshBookedSlots();
-      alert('¡Turno registrado! Te abrimos WhatsApp con el comprobante listo para enviar.');
     });
   }
-});
-// 7. Filtro de trabajos realizados (trabajos.html)
+
+  // 7. Filtro de trabajos realizados
   const workFilters = document.querySelectorAll('[data-work-filter]');
   const workCards = document.querySelectorAll('[data-work-cat]');
   if (workFilters.length > 0 && workCards.length > 0) {
@@ -214,11 +248,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const cat = btn.getAttribute('data-work-filter');
         workFilters.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-
         workCards.forEach((card) => {
-          const match = cat === 'todos' || card.getAttribute('data-work-cat') === cat;
-          card.style.display = match ? 'flex' : 'none';
+          card.style.display = cat === 'todos' || card.getAttribute('data-work-cat') === cat ? 'flex' : 'none';
         });
       });
     });
   }
+});
