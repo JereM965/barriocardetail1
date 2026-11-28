@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservar Turno | BarrioCar Detail</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="BarrioCar Detail">
+        <div class="logo-row">
+          <svg viewBox="0 0 260 46" fill="none">
+            <path d="M14 35 C42 33, 66 24, 92 14 C118 4, 154 4, 184 14 C208 22, 228 28, 248 33 C224 31, 202 25, 178 17 C150 8, 120 8, 94 18 C68 28, 42 34, 14 35 Z" fill="#ffffff" />
+          </svg>
+          <div>
+            <div class="logo-main">BARRIOCAR</div>
+            <div class="logo-sub">Detail Studio</div>
+          </div>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="adicionales.html">Adicionales</a>
+        <a href="trabajos.html">Trabajos</a>
+        <a href="testimonios.html">Opiniones</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="reservar.html" class="active">Reservar</a>
+      </nav>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+
+  <main style="padding-top: 84px;">
+    <section class="section">
+      <div class="container">
+        <div class="reveal" style="margin-bottom: 40px;">
+          <span class="eyebrow">Agenda Online · Confirmación Directa</span>
+          <h1 class="page-title silver-text">Reservá tu Turno</h1>
+          <p class="lead">
+            Completá los datos de tu vehículo, elegí si venís a nuestro estudio en La Lucila o vamos a tu domicilio, y confirmá tu bloque horario.
+          </p>
+        </div>
+
+        <form id="bookingForm" class="grid-2 reveal">
+          <!-- COLUMNA IZQUIERDA: DATOS DEL VEHÍCULO Y TURNO -->
+          <div class="glass-card">
+            <div class="form-group">
+              <label for="serviceSelect">1. Tratamiento Principal *</label>
+              <select id="serviceSelect" class="form-control">
+                <option value="esencial">01 · Lavado Esencial (Mín. 30 min)</option>
+                <option value="premium" selected>02 · Lavado Premium (Mín. 2 hs)</option>
+                <option value="interior">03 · Detailing Interior (Mín. 4 hs)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="addonSelect">2. Adicional Opcional</label>
+              <select id="addonSelect" class="form-control">
+                <option value="Ninguno">Sin adicionales</option>
+                <option value="Pulido & Restauración de Ópticas">Sumar Pulido & Restauración de Ópticas (A cotizar)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="modalitySelect">3. Modalidad de Atención *</label>
+              <select id="modalitySelect" class="form-control">
+                <option value="estudio">En Estudio (La Lucila, Vicente López)</option>
+                <option value="domicilio">A Domicilio (Zona Norte)</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="addressGroup" style="display: none;">
+              <label for="addressInput">Dirección / Barrio para Domicilio *</label>
+              <input type="text" id="addressInput" class="form-control" placeholder="Ej: Av. Maipú 1200, Olivos" />
+            </div>
+
+            <div class="form-group">
+              <label for="sizeSelect">4. Porte del Vehículo *</label>
+              <select id="sizeSelect" class="form-control">
+                <option value="chico">Hatchback / Sedán</option>
+                <option value="grande">SUV / Pickup / 4x4</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="vehicleInput">5. Modelo y Color del Auto *</label>
+              <input type="text" id="vehicleInput" class="form-control" required placeholder="Ej: Toyota Etios Gris Plata" />
+            </div>
+
+            <div class="form-group">
+              <label for="dateInput">6. Fecha del Turno *</label>
+              <input type="date" id="dateInput" class="form-control" required />
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label>7. Horario Disponible *</label>
+              <div class="slot-grid">
+                <button type="button" class="slot-btn" data-slot="09:00">09:00 hs</button>
+                <button type="button" class="slot-btn" data-slot="11:30">11:30 hs</button>
+                <button type="button" class="slot-btn" data-slot="14:00">14:00 hs</button>
+                <button type="button" class="slot-btn" data-slot="16:30">16:30 hs</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMNA DERECHA: CONTACTO Y RESUMEN -->
+          <div class="glass-card featured" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <span class="eyebrow">Paso Final</span>
+              <h2 style="font-size: 22px; margin-bottom: 20px;">Tus Datos de Contacto</h2>
+
+              <div class="form-group">
+                <label for="nameInput">Nombre y Apellido *</label>
+                <input type="text" id="nameInput" class="form-control" required placeholder="Tu nombre" />
+              </div>
+
+              <div class="form-group">
+                <label for="phoneInput">WhatsApp / Teléfono *</label>
+                <input type="tel" id="phoneInput" class="form-control" required placeholder="Ej: 11 3804-3042" />
+              </div>
+
+              <div class="form-group">
+                <label for="notesInput">Observaciones (opcional)</label>
+                <textarea id="notesInput" rows="3" class="form-control" placeholder="Ej: Manchas en tapizado, interior muy sucio, consultar horario..."></textarea>
+              </div>
+            </div>
+
+            <div>
+              <div style="padding: 18px 0; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); display: block;">Total Estimado</span>
+                  <span style="font-size: 12px; color: #9ca3af;">Abonás al finalizar el trabajo</span>
+                </div>
+                <span id="summaryPrice" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 32px; font-weight: 800; color: #ffffff;">$55.000</span>
+              </div>
+
+              <button type="submit" id="submitBookingBtn" class="btn-pill-blue" style="width: 100%; padding: 16px; font-size: 14px;">
+                Confirmar Turno →
+              </button>
+
+              <p style="font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 12px;">
+                Recibimos tu solicitud al instante y te abrimos WhatsApp para coordinar.
+              </p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="grid-3">
+        <div>
+          <span class="heading-font" style="font-weight: 800; letter-spacing: 0.14em; font-size: 18px;">BARRIOCAR DETAIL</span>
+          <p style="font-size: 14px; color: var(--text-muted); margin-top: 12px;">
+            Estudio privado de estética automotriz en La Lucila, Vicente López. Tratamientos en estudio y a domicilio.
+          </p>
+        </div>
+        <div style="font-size: 14px; color: var(--text-muted); display: flex; flex-direction: column; gap: 8px;">
+          <strong style="color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em;">Contacto</strong>
+          <span>Vicente López (La Lucila) · Zona Norte</span>
+          <span>WhatsApp: 11 3804-3042</span>
+          <span>Instagram: @barriocardetail</span>
+        </div>
+        <div>
+          <strong style="color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; display: block; margin-bottom: 12px;">Turnos</strong>
+          <a href="reservar.html" class="btn-pill-blue">Agendar Turno Online</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 BarrioCar Detail. Todos los derechos reservados.</span>
+        <span>Lavado & Detailing Profesional · Zona Norte</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5491138043042" target="_blank" class="wa-float">WhatsApp</a>
+  <script src="script.js"></script>
+</body>
+</html>
